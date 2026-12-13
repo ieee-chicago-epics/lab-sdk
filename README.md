@@ -6,6 +6,48 @@ Students are high school beginners. The SDK gives them simple functions like `mo
 
 ---
 
+## About the project
+
+The **Remote Robotics Learning Lab** lets high school students program real robots from anywhere, using only a school Chromebook and a web browser. The robots live in one lab. Students sign in, pick a robot, write Python in the browser, press Run and watch the robot move on a live camera feed. Between sessions every robot resets itself, so the lab runs **with no one in the room**.
+
+### The three tracks
+
+Students move through three kinds of robots, from beginner to advanced:
+
+| Track | Level | Stations | What's at each station | What students learn |
+|---|---|---|---|---|
+| **Maze Robot** | Entry | 5 | A Makeblock mBot2 | Motor control, sensors, line following, obstacle avoidance |
+| **Robotic Arm** | Intermediate | 3 | Two 6-axis SO-ARM101 arms (one leader, one follower) and a depth camera | Pick-and-place, inverse kinematics, leader/follower imitation learning |
+| **Self-Driving Vehicle** | Advanced | 3 | A self-built 1/10 scale RC truck with a Jetson Orin Nano Super, 360° LiDAR, a camera and wireless charging | SLAM navigation and deep-learning visual driving through an obstacle course |
+
+Students choose a track, and the system gives them any free station in it.
+
+### How the repos fit together
+
+| Repo | Role |
+|---|---|
+| [`lab-web`](https://github.com/ieee-chicago-epics/lab-web) | The website students, teachers and admins use |
+| [`lab-server`](https://github.com/ieee-chicago-epics/lab-server) | The backend: sign-in, sessions, code checks, station control, health and alerts |
+| [`lab-station`](https://github.com/ieee-chicago-epics/lab-station) | Runs on each robot's computer: runs student code safely, drives the robot and resets it |
+| [`lab-sdk`](https://github.com/ieee-chicago-epics/lab-sdk) | The Python library students use to control the robots |
+
+```
+ Student browser ──▶ lab-web ──▶ lab-server ──▶ lab-station (one per robot) ──▶ Robot
+                                                  runs student code that uses lab-sdk
+```
+
+### Design rules
+
+- **No human in the room.** Every station resets its robot and its surroundings, recharges, checks itself and recovers from crashes on its own. A person is only called when automatic recovery fails.
+- **A reset isn't done until it's verified.** A station is only offered to the next student after a camera check confirms everything is back at the start.
+- **Safety is enforced on the robot side.** Student code can only *ask* the robot to move. A trusted driver on the station enforces speed, position and time limits.
+- **Every run starts clean.** Student code runs in a fresh, locked-down container that is deleted afterwards.
+- **Every failure has a fallback:** take the station out of service safely and alert someone.
+
+The first milestone builds the full loop on the Robotic Arm, using a mock station until the hardware is ready. The Maze Robot and the Self-Driving Vehicle follow.
+
+---
+
 ## Where this fits
 
 ```
@@ -46,6 +88,24 @@ Mock mode output:
 [arm] gripper opened
 [arm] going home
 ```
+
+---
+
+## The finished repo
+
+When everything is built, `lab-sdk` is one Python package, `lab`, with a module for each track. It is pre-installed in every student container, and the same student code works in mock mode and on the real robot.
+
+- **`lab.mbot` (Maze Robot):** driving and turning, distance and line sensors, and helpers like `move_forward()`, `turn()`, `read_distance()`, `follow_line()` and obstacle avoidance.
+- **`lab.arm` (Robotic Arm):** joint control, the gripper, moving to a position (inverse kinematics) and pick-and-place helpers, reading joint angles and the camera, and recording and replaying demonstrations from the leader arm (imitation learning).
+- **`lab.vehicle` (Self-Driving Vehicle):** steering and speed, LiDAR scans, camera frames and navigation helpers.
+- **Two modes, same code:** mock mode prints what the robot would do (for development and practice), and ROS 2 mode sends commands to the station's robot driver.
+- **Beginner-friendly:** simple function names, clear errors for wrong input, and every function documented with an example. Input checks are for friendly feedback; the robot driver still enforces the real safety limits.
+- **Sensor readings** that also feed the sensor dashboard in the browser.
+- **Tutorials and challenges** for each track that get harder step by step:
+  - Maze Robot: motor control and sensors, then line following and obstacle avoidance, then pathfinding and maze races.
+  - Robotic Arm: single joints, then coordinated moves, then pick-and-place with inverse kinematics, then teaching the arm by demonstration.
+  - Self-Driving Vehicle: basic driving, then SLAM-based navigation with LiDAR, then deep-learning visual driving.
+- **Autocomplete and help** in the browser editor, generated from the SDK's docstrings.
 
 ---
 
