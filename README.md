@@ -154,22 +154,36 @@ When everything is built, `lab-sdk` is one Python package, `lab`, with a module 
 
 ---
 
-## Suggested structure
+## Structure
+
+Each track has its own folder, and everything shared lives in `core/`.
 
 ```
 lab-sdk/
 ├── lab/
 │   ├── __init__.py
-│   ├── arm.py           arm functions (public)
-│   ├── errors.py        friendly error messages
-│   ├── _mode.py         picks mock or ros
-│   ├── _mock/           mock robot state + printing
-│   └── _ros/            real robot (later)
-├── examples/            example student programs
+│   ├── core/               shared by every track (not for student code)
+│   │   ├── errors.py       friendly errors (LabError and friends)
+│   │   ├── mode.py         reads LAB_SDK_MODE, picks mock or ros
+│   │   └── checks.py       shared input checks (types, ranges)
+│   ├── arm/                Robotic Arm
+│   │   ├── __init__.py     the functions students call: go_home(), move_joint(), ...
+│   │   ├── limits.py       joint numbers and angle ranges
+│   │   ├── mock.py         pretend arm: keeps state, prints each action
+│   │   └── ros.py          real arm through the station's driver (later)
+│   ├── mbot/               Maze Robot, same four files (later)
+│   └── vehicle/            Self-Driving Vehicle, same four files (later)
+├── examples/               example student programs
 ├── tests/
 ├── pyproject.toml
 └── README.md
 ```
+
+- **Students import their track:** `from lab import arm`, `from lab import mbot` or `from lab import vehicle`. The track's `__init__.py` holds the public functions and their docstrings.
+- **Each public function** checks its inputs (with `limits.py` and `core/checks.py`), then calls the robot that `core/mode.py` picked.
+- **`mock.py` and `ros.py` have the same methods,** so a program that works in mock mode works on the real robot.
+- **`ros.py` imports ROS only when it is used,** so mock mode works on any laptop.
+- **Milestone 1 fills in `core/` and `arm/` only.** `mbot/` and `vehicle/` are placeholders.
 
 ---
 
