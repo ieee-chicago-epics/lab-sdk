@@ -175,7 +175,26 @@ lab-sdk/
 
 ## Getting started
 
-_To be filled in once the project is set up (Python version, install, run the examples and tests)._
+You need **Python 3.12** or newer.
+
+```bash
+git clone https://github.com/ieee-chicago-epics/lab-sdk.git
+cd lab-sdk
+
+python3.12 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
+pip install -e ".[dev]"
+```
+
+Check that it works:
+
+```bash
+python -c "from lab import arm"   # no output means it installed
+pytest                            # runs the tests
+```
+
+Because it is installed with `-e`, changes you make in `lab/` take effect without reinstalling.
 
 ---
 
