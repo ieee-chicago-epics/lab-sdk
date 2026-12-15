@@ -111,25 +111,28 @@ When everything is built, `lab-sdk` is one Python package, `lab`, with a module 
 
 ## What to build
 
-### Milestone 1: robotic arm, mock mode
+### Milestone 1: all three tracks, mock mode
+
+The arm, mBot and vehicle functions are built in parallel, on the shared `core/` (mode switch, friendly errors, input checks).
 
 | # | Feature | Details |
 |---|---|---|
 | 1 | **Package setup** | Installable Python package named `lab`. |
 | 2 | **Arm functions** | `go_home()`, `move_joint(joint, angle)`, `get_joint_angles()`, `grab()`, `release()`, `wait(seconds)`. |
-| 3 | **Mock mode** | Keeps a pretend arm state, prints each action and returns realistic values. |
+| 2b | **mBot functions** | Driving, turning, distance and line sensors (function list agreed on its issue first). |
+| 2c | **Vehicle functions** | Driving, steering, LiDAR and position (function list agreed on its issue first). |
+| 3 | **Mock mode** | Keeps a pretend robot state for each track, prints each action and returns realistic values. |
 | 4 | **Friendly errors** | Clear messages for beginners, e.g. `Joint 3 can only move between -90° and 90° (you asked for 120°)`. No long stack traces for common mistakes. |
-| 5 | **Input checks** | Check joint numbers, angle ranges and argument types before doing anything. |
+| 5 | **Input checks** | Check numbers, ranges and argument types before doing anything (e.g. joint numbers and angles for the arm). |
 | 6 | **Mode switch** | Mode is chosen by the environment (`LAB_SDK_MODE=mock` or `ros`), never by student code. |
 | 7 | **Docstrings** | Every function documented in simple language, with an example. These will become the help panel in `lab-web`. |
-| 8 | **Example programs** | A few short example programs for the arm. |
+| 8 | **Example programs** | A few short example programs for each track. |
 | 9 | **Tests** | Tests for every function in mock mode. |
 
 ### Later
 
-- **ROS 2 mode** for the real arm (the same functions, sending commands to the robot driver)
-- Functions for the **mBot2** (`move_forward()`, `turn()`, `read_distance()`, `follow_line()`, and so on)
-- Functions for the **self-driving vehicle** (driving, LiDAR, camera)
+- **ROS 2 mode** for the real robots (the same functions, sending commands to the robot driver)
+- Camera functions for the self-driving vehicle
 - Sensor reading functions for the sensor dashboard
 - Tutorials and challenges for the curriculum
 
@@ -183,7 +186,7 @@ lab-sdk/
 - **Each public function** checks its inputs (with `limits.py` and `core/checks.py`), then calls the robot that `core/mode.py` picked.
 - **`mock.py` and `ros.py` have the same methods,** so a program that works in mock mode works on the real robot.
 - **`ros.py` imports ROS only when it is used,** so mock mode works on any laptop.
-- **Milestone 1 fills in `core/` and `arm/` only.** `mbot/` and `vehicle/` are placeholders.
+- **Milestone 1 fills in `core/` and all three track folders,** in mock mode.
 
 ---
 
