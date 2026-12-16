@@ -7,7 +7,7 @@ Students use it like this:
     arm.go_home()
 """
 
-from lab.errors import AngleError, JointError, LabError, ModeError, install_friendly_errors
+from lab.core.errors import AngleError, JointError, LabError, ModeError, install_friendly_errors
 
 __version__ = "0.1.0"
 

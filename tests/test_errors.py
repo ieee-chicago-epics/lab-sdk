@@ -1,4 +1,4 @@
-"""Tests for the friendly error messages (lab/errors.py)."""
+"""Tests for the friendly error messages (lab/core/errors.py)."""
 
 import os
 import subprocess
@@ -7,7 +7,7 @@ import sys
 import pytest
 
 import lab
-from lab.errors import AngleError, JointError, LabError, ModeError
+from lab.core.errors import AngleError, JointError, LabError, ModeError
 
 
 def run_python(code):
@@ -75,7 +75,7 @@ def test_install_friendly_errors_twice_is_safe():
 
 def test_uncaught_lab_error_shows_only_the_message():
     code = (
-        "from lab.errors import AngleError\n"
+        "from lab.core.errors import AngleError\n"
         "raise AngleError(3, 120, -90, 90)\n"
     )
     returncode, stderr = run_python(code)
