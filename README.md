@@ -84,7 +84,7 @@ Mock mode output:
 [arm] joint 1 → 45°
 [arm] joint 2 → -30°
 [arm] gripper closed
-[0, 45, -30, 0, 0, 0]
+[45, -30, 0, 0, 0, 0]
 [arm] gripper opened
 [arm] going home
 ```
