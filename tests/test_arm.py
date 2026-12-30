@@ -40,16 +40,16 @@ def test_readme_example_prints_the_expected_output():
 
 
 def test_go_home_sets_every_joint_to_zero():
-    for joint in range(1, 7):
+    for joint in range(1, 6):
         arm.move_joint(joint, 10)
-    assert arm.get_joint_angles() == [10] * 6
+    assert arm.get_joint_angles() == [10] * 5
     arm.go_home()
-    assert arm.get_joint_angles() == [0] * 6
+    assert arm.get_joint_angles() == [0] * 5
 
 
 def test_changing_the_returned_list_does_not_move_the_arm():
     arm.get_joint_angles()[0] = 99
-    assert arm.get_joint_angles() == [0] * 6
+    assert arm.get_joint_angles() == [0] * 5
 
 
 def test_grab_and_release_change_the_gripper():
@@ -74,22 +74,28 @@ def test_wait_prints_and_pauses(monkeypatch, capsys):
     assert capsys.readouterr().out == "[arm] waiting 1 second\n[arm] waiting 0.5 seconds\n"
 
 
-@pytest.mark.parametrize("joint", [0, 7, -1])
+@pytest.mark.parametrize("joint", [0, 6, -1])
 def test_bad_joint_number(joint):
     with pytest.raises(JointError):
         arm.move_joint(joint, 0)
 
 
-@pytest.mark.parametrize("angle", [-90, 90])
-def test_angles_at_the_limit_are_allowed(angle):
-    arm.move_joint(3, angle)
-    assert arm.get_joint_angles()[2] == angle
+# The SO-ARM101 ranges: joint, lowest angle, highest angle.
+ARM_RANGES = [(1, -110, 110), (2, -100, 100), (3, -96, 96), (4, -95, 95), (5, -157, 162)]
 
 
-@pytest.mark.parametrize("angle", [-90.5, 91, 120])
-def test_angle_out_of_range(angle):
-    with pytest.raises(AngleError):
-        arm.move_joint(3, angle)
+@pytest.mark.parametrize("joint, lowest, highest", ARM_RANGES)
+def test_angles_at_the_limit_are_allowed(joint, lowest, highest):
+    for angle in (lowest, highest):
+        arm.move_joint(joint, angle)
+        assert arm.get_joint_angles()[joint - 1] == angle
+
+
+@pytest.mark.parametrize("joint, lowest, highest", ARM_RANGES)
+def test_angle_out_of_range(joint, lowest, highest):
+    for angle in (lowest - 0.5, highest + 1):
+        with pytest.raises(AngleError):
+            arm.move_joint(joint, angle)
 
 
 @pytest.mark.parametrize("joint", ["one", 1.5, True, None, [1]])
@@ -114,7 +120,7 @@ def test_bad_wait(monkeypatch, seconds):
 def test_bad_input_does_nothing(capsys):
     with pytest.raises(AngleError):
         arm.move_joint(1, 500)
-    assert arm.get_joint_angles() == [0] * 6
+    assert arm.get_joint_angles() == [0] * 5
     assert capsys.readouterr().out == ""
 
 

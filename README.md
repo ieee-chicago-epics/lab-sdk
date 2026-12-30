@@ -84,7 +84,7 @@ Mock mode output:
 [arm] joint 1 → 45°
 [arm] joint 2 → -30°
 [arm] gripper closed
-[45, -30, 0, 0, 0, 0]
+[45, -30, 0, 0, 0]
 [arm] gripper opened
 [arm] going home
 ```
@@ -122,7 +122,7 @@ The arm, mBot and vehicle functions are built in parallel, on the shared `core/`
 | 2b | **mBot functions** | Driving, turning, distance and line sensors (function list agreed on its issue first). |
 | 2c | **Vehicle functions** | Driving, steering, LiDAR and position (function list agreed on its issue first). |
 | 3 | **Mock mode** | Keeps a pretend robot state for each track, prints each action and returns realistic values. |
-| 4 | **Friendly errors** | Clear messages for beginners, e.g. `Joint 3 can only move between -90° and 90° (you asked for 120°)`. No long stack traces for common mistakes. |
+| 4 | **Friendly errors** | Clear messages for beginners, e.g. `Joint 3 can only move between -96° and 96° (you asked for 120°)`. No long stack traces for common mistakes. |
 | 5 | **Input checks** | Check numbers, ranges and argument types before doing anything (e.g. joint numbers and angles for the arm). |
 | 6 | **Mode switch** | Mode is chosen by the environment (`LAB_SDK_MODE=mock` or `ros`), never by student code. |
 | 7 | **Docstrings** | Every function documented in simple language, with an example. These will become the help panel in `lab-web`. |

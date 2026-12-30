@@ -44,7 +44,7 @@ def move_joint(joint, angle):
 
 
 def get_joint_angles():
-    """Return the angle of every joint, like [45, -30, 0, 0, 0, 0]."""
+    """Return the angle of every joint, like [45, -30, 0, 0, 0]."""
     return _robot().get_joint_angles()
 
 
