@@ -7,7 +7,14 @@ LabError is not caught, only its message is printed.
 
 import sys
 
-__all__ = ["LabError", "JointError", "AngleError", "ModeError", "install_friendly_errors"]
+__all__ = [
+    "LabError",
+    "InputError",
+    "JointError",
+    "AngleError",
+    "ModeError",
+    "install_friendly_errors",
+]
 
 
 def _show(value):
@@ -30,6 +37,10 @@ class LabError(Exception):
 
     def __str__(self):
         return self.message
+
+
+class InputError(LabError):
+    """A value has the wrong type, or is too small or too big."""
 
 
 class JointError(LabError):
